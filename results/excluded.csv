@@ -1,0 +1,20 @@
+device,reason
+5,setpoint above 255 C (early range-finding run)
+6,setpoint above 255 C (early range-finding run)
+7,setpoint above 255 C (early range-finding run)
+8,setpoint not constant during stress (stepped runs are used to calibrate the temperature coefficient)
+9,setpoint not constant during stress (stepped runs are used to calibrate the temperature coefficient)
+11,setpoint not constant during stress (stepped runs are used to calibrate the temperature coefficient)
+12,setpoint not constant during stress (stepped runs are used to calibrate the temperature coefficient)
+13,setpoint not constant during stress (stepped runs are used to calibrate the temperature coefficient)
+14,setpoint not constant during stress (stepped runs are used to calibrate the temperature coefficient)
+15,setpoint not constant during stress (stepped runs are used to calibrate the temperature coefficient)
+16,"stopped at 30 min with no failure, outcome at 180 min unknown"
+17,under 30 stress minutes before failure or end of data
+18,setpoint not constant during stress (stepped runs are used to calibrate the temperature coefficient)
+21,under 30 stress minutes before failure or end of data
+22,"stopped at 55 min with no failure, outcome at 180 min unknown"
+27,"stopped at 162 min with no failure, outcome at 180 min unknown"
+28,"stopped at 51 min with no failure, outcome at 180 min unknown"
+39,setpoint not constant during stress (stepped runs are used to calibrate the temperature coefficient)
+42,under 30 stress minutes before failure or end of data

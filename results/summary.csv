@@ -1,0 +1,7 @@
+policy,devices,mean_test_min,saved_pct,escapes,overkill,cost,weak,good
+Fixed 180 min test,16,143.9,0.0,0,0,0.8,7,9
+Threshold rule,16,81.6,43.3,0,1,0.578,7,9
+Classifier with cutoffs,16,115.9,19.5,1,1,1.394,7,9
+"Agent, classifier tool only",16,115.9,19.5,1,1,1.394,7,9
+LLM agent,16,105.6,26.7,1,2,1.461,7,9
+"LLM agent v2, with rule tool",16,119.6,16.9,1,1,1.415,7,9

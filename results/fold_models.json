@@ -1,0 +1,562 @@
+{
+ "20": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.9,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 85.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.475
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 116.6,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.781
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 148.9,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.827
+   }
+  }
+ },
+ "23": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.9,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 87.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.484
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 110.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.746
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 141.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.786
+   }
+  }
+ },
+ "24": {
+  "rule": {
+   "x_flag": 0.02,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.95,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 75.2,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.418
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 110.2,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.612
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 141.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.786
+   }
+  }
+ },
+ "25": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.95,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 86.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.478
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 110.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.746
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 141.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.786
+   }
+  }
+ },
+ "26": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.95,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 83.7,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.465
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 124.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.823
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 147.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.817
+   }
+  }
+ },
+ "29": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.3,
+   "hi": 0.95,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 82.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.456
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 79.0,
+    "escapes": 1,
+    "overkill": 1,
+    "cost": 1.239
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 144.4,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.802
+   }
+  }
+ },
+ "30": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.95,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 87.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.484
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 116.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.779
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 141.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.786
+   }
+  }
+ },
+ "31": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.9,
+   "t_min": 90
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 87.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.484
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 109.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.74
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 141.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.786
+   }
+  }
+ },
+ "32": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.9,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 85.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.473
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 116.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.779
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 148.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.825
+   }
+  }
+ },
+ "33": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.1,
+   "hi": 0.8,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 81.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.453
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 74.6,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.548
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 144.9,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.805
+   }
+  }
+ },
+ "34": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.95,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 87.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.484
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 120.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.801
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 141.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.786
+   }
+  }
+ },
+ "35": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.95,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 83.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.461
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 118.6,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.792
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 146.2,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.812
+   }
+  }
+ },
+ "36": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.9,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 78.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.434
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 109.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.74
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 141.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.786
+   }
+  }
+ },
+ "37": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.9,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 87.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.484
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 110.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.746
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 141.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.786
+   }
+  }
+ },
+ "38": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.95,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 85.6,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.476
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 124.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.823
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 149.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.828
+   }
+  }
+ },
+ "41": {
+  "rule": {
+   "x_flag": 0.04,
+   "t_pass": 45,
+   "y_pass": 0.0
+  },
+  "cutoffs": {
+   "lo": 0.05,
+   "hi": 0.9,
+   "t_min": 30
+  },
+  "track": {
+   "threshold_rule": {
+    "devices": 15,
+    "mean_test_min": 87.1,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.484
+   },
+   "classifier": {
+    "devices": 15,
+    "mean_test_min": 113.2,
+    "escapes": 0,
+    "overkill": 1,
+    "cost": 0.762
+   },
+   "fixed_test": {
+    "devices": 15,
+    "mean_test_min": 141.5,
+    "escapes": 0,
+    "overkill": 0,
+    "cost": 0.786
+   }
+  }
+ }
+}

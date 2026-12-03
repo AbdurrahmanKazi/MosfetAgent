@@ -1,0 +1,138 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx,booktabs,amsmath,cite,url}
+\begin{document}
+\title{Agentic Early-Stopping of Power MOSFET Reliability Tests}
+\author{\IEEEauthorblockN{Abdurrahman Kazi}
+\IEEEauthorblockA{School of Electrical and Computer Engineering\\Georgia Institute of Technology, Atlanta, GA, USA\\ECE 8803-AI4, Fall 2026}}
+\maketitle
+
+\begin{abstract}
+Reliability stress tests run every device for a fixed time, even when the outcome is clear early. This paper asks whether a large language model (LLM) agent can act as the test engineer and stop a test early. At a checkpoint every 15 minutes the policy passes the device, flags it as weak, or continues. Policies are replayed on run-to-failure records of 16 IRF520N power MOSFETs from the NASA thermal overstress aging data set, with leave-one-device-out evaluation. A two-level threshold rule on the on-resistance drift cut mean test time from 144 to 82 minutes with no escapes and one overkill. A logistic-regression classifier and two versions of an LLM agent with tools were slower and each passed one weak device. The agent followed the classifier's poorly calibrated probability, and giving it the threshold rule as a tool did not help. Sudden thermal failures give no drift warning, which bounds what any early-pass policy can achieve on this data.
+\end{abstract}
+\begin{IEEEkeywords}
+power MOSFET, reliability testing, early stopping, on-resistance, LLM agent, leave-one-device-out
+\end{IEEEkeywords}
+
+\section{Introduction}
+Qualification and screening tests for power devices hold parts under stress for a fixed duration \cite{aecq101,jesd22}. The duration is set for the slowest case, so most devices spend time on test after their trend is already clear. Stopping early saves tester time, but it has two failure modes: an \emph{escape}, where a weak device is passed, and an \emph{overkill}, where a good device is rejected. This is a sequential decision problem in the sense of Wald \cite{wald}.
+
+The project tests one idea: give an LLM the role of the reliability engineer, with tools to inspect the drift, and compare it with the simplest alternatives on the same held-out devices. The comparison includes an engineering reference (threshold rule), a simple model (logistic regression), the proposed agent, and a control agent restricted to one tool. The work follows the CRISP-DM sequence used in the course: decision and impact measure (Section II), data understanding and preparation (Section III), modeling and evaluation protocol (Section IV), evaluation (Sections V and VI) and deployment (Section VII). The cost formulation follows the escape--overkill treatment of test screening in the course's test and reliability module, and the agent is judged against simpler baselines under the same split, as in its agentic AI module \cite{khan}.
+
+\section{Problem Statement}
+A device under thermal overstress is observed once per stress minute. At checkpoints $t \in \{30, 45, \dots, 165\}$ minutes a policy sees only data up to $t$ and chooses one of three actions: \emph{pass} (stop, ship as good), \emph{flag} (stop, reject as weak) or \emph{continue}. The reference is a fixed test of $D = 180$ stress minutes. A device is \emph{weak} if it fails before $D$ and \emph{good} otherwise. Under the fixed test a device runs until it fails or reaches $D$.
+
+Policies are compared on mean minutes on test, time saved against the fixed test, escapes and overkills. For tuning, these are combined into one cost per device, in units of one full test:
+\begin{equation}
+C = \frac{t_\text{stop}}{D} + 2\,[\text{overkill}] + 10\,[\text{escape}].
+\label{eq:cost}
+\end{equation}
+The weights 2 and 10 are assumptions that make an escape much worse than an overkill; raw counts are reported next to the cost. The test length and failure limit are fixed before any fitting.
+
+\section{Dataset}
+\subsection{Source}
+The data are the NASA Prognostics Center of Excellence ``MOSFET Thermal Overstress Aging'' set \cite{dataset}: 42 IRF520N devices in TO-220 packages, 106 runs, about 8 GB. Each device is power-cycled with its case temperature regulated to a setpoint well above rating until it fails \cite{celaya2010,celaya2011,celaya2012}. Each run stores the controller state, steady-state temperatures (flange and package), and switching waveforms of the gate command, $V_{GS}$, $V_{DS}$ and $I_D$ at 2~$\mu$s spacing.
+
+\subsection{Drift signal}
+The on-resistance is $R_{DS(on)} = \mathrm{median}(V_{DS}) / \mathrm{median}(I_D)$ inside the on-window of each waveform, located from the gate command signal. A waveform counts as conducting when the on-window current exceeds the off-window current by 1.5~A. Values are reduced to one median per stress minute and corrected to 230~$^\circ$C with a coefficient of 2.09~m$\Omega$/$^\circ$C, fitted on five devices that were run at stepped setpoints and are not in the evaluation cohort. The drift is
+\begin{equation}
+\Delta R(t) = R_{230}(t) - \mathrm{median}\{R_{230}(\tau) : 5 \le \tau \le 20\}.
+\end{equation}
+
+\subsection{Failure definition and cohort}
+A device fails at the first of: (i) $\Delta R \ge 50$~m$\Omega$ sustained for five minutes, the limit used in \cite{celaya2011}; or (ii) a thermal event, where the controller loses regulation for at least three minutes inside a run. Of 42 devices, 16 are used: constant setpoint between 200 and 250~$^\circ$C, at least 30 stress minutes, and a known outcome at 180 minutes. Excluded are 9 devices with stepped setpoints, 3 early runs above 255~$^\circ$C, 3 with under 30 stress minutes, 4 stopped early with no failure, and 7 with no usable on-state data. The cohort has 7 weak and 9 good devices (median failure time 183 minutes), giving 125 device-checkpoint rows. Fig.~\ref{fig:drift} shows the drift of all 16.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{drift_all_devices.png}
+\caption{Temperature-corrected on-resistance drift of the 16 cohort devices. The dashed line is the 50~m$\Omega$ failure limit.}
+\label{fig:drift}
+\end{figure}
+
+\section{Model}
+\subsection{Threshold rule (engineering reference)}
+Flag when $\Delta R \ge x_\text{flag}$; pass when $t \ge t_\text{pass}$ and $\Delta R \le y_\text{pass}$; otherwise continue. The three levels are chosen by grid search to minimise \eqref{eq:cost} on the training devices.
+
+\subsection{Classifier (simple model)}
+Logistic regression with standardised inputs and balanced class weights estimates $P(\text{weak})$ from ten features at the checkpoint: minute, setpoint, $\Delta R$, its running maximum, slopes over the last 30 and 15 minutes, their difference, residual noise, and the changes in in-pulse self-heating and in the flange-to-package temperature difference. The device is flagged when $P \ge p_\text{hi}$ and passed when $P \le p_\text{lo}$ after a minimum minute. The cutoffs are tuned on out-of-fold probabilities of the training devices.
+
+\subsection{LLM agent (proposed)}
+The agent is Claude Sonnet with a fixed system prompt that states the specification, the three actions and the costs in \eqref{eq:cost}. At each checkpoint it receives the setpoint, the minute and its own earlier one-sentence reasons, calls tools, and must submit one action with a reason. The tools are: (1) the drift history and features; (2) the classifier probability with its tuned cutoffs; (3) a linear and an exponential extrapolation of the drift to the limit, the trend form used in \cite{celaya2011}; and (4) the state of the other devices at the same minute together with their outcomes. Every tool answers from data at or before the checkpoint and from models fitted without the device on test.
+
+Two variants isolate what the tools add. The \emph{control} is the same agent with only the classifier tool. \emph{Agent v2} adds the threshold rule with its in-fold levels and the record of each policy on the training devices. Agent v2 was designed after the first agent's results were seen, so it is a follow-up experiment, not an independent test.
+
+\subsection{Evaluation protocol}
+All policies use leave-one-device-out evaluation. For each held-out device the rule levels, classifier weights and cutoffs are refit on the other 15. The agent was run as one session per device through a command-line gate that reveals one checkpoint at a time and logs every tool call and reason (94, 104 and 106 checkpoint decisions for the agent, control and v2). The agent was instructed to use only the gate; this cannot be enforced technically.
+
+\begin{table}[t]
+\caption{Leave-one-device-out results on 16 devices (7 weak, 9 good)}
+\label{tab:res}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Policy & Min & Saved & Esc. & Over. & Cost\\
+\midrule
+Fixed 180 min test & 144 & 0\% & 0 & 0 & 0.80\\
+Threshold rule & 82 & 43\% & 0 & 1 & 0.58\\
+Classifier & 116 & 20\% & 1 & 1 & 1.39\\
+Agent, classifier tool only & 116 & 20\% & 1 & 1 & 1.39\\
+LLM agent & 106 & 27\% & 1 & 2 & 1.46\\
+LLM agent v2 (rule tool) & 120 & 17\% & 1 & 1 & 1.42\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.92\textwidth]{per_device_stop_time.png}
+\caption{Minutes on test for each device under each policy. Weak devices are at the top. Labels mark escapes and overkills.}
+\label{fig:dev}
+\end{figure*}
+
+\section{Results}
+Table~\ref{tab:res} and Fig.~\ref{fig:dev} give the outcome. The fixed test averages 144 minutes because weak devices fail before 180. The threshold rule saves 43\% with no escapes. In 15 of 16 folds it selected the same levels: flag at 40~m$\Omega$, pass from minute 45 if $\Delta R \le 0$. The classifier saves 20\% and has one escape, which puts its cost above the fixed test.
+
+The control agent stopped every device at the same minute as the classifier: with one tool, the model applies the cutoffs. The full agent saved about ten more minutes per device and added one overkill. It flagged device 30 at minute 30 on a classifier probability of 0.84 with flat drift. It used about three tool calls per checkpoint and consulted the reference devices once per device.
+
+Agent v2 was slower than the first agent (120 minutes). Its logged reasons show why. It treated the classifier output as a calibrated probability and multiplied it by the escape cost, so on good devices where the rule said pass at minute 45 it kept testing while the classifier still gave 0.3 to 0.5. It read the track-record tool once per device and still followed the classifier.
+
+Two devices explain most of the errors. Device 24 crossed the limit at minute 181, one minute after the test ends, so every early-stop policy that flagged it scores an overkill. Device 33 failed at minute 129 from a sudden thermal event after about 6~m$\Omega$ of drift. The classifier and all three agent variants passed it at minute 75. The rule did not, but only because its $\Delta R$ at minute 45 was 0.1~m$\Omega$ above the pass level.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.9\columnwidth]{replay_dev33_agent.png}
+\caption{Device 33 as the agent saw it. It passed the device at minute 75 with flat drift. The device failed at minute 129 from a thermal event; grey points were not visible to the policy.}
+\label{fig:d33}
+\end{figure}
+
+\subsection{Engineering impact and cost sensitivity}
+For the threshold rule the saving is 62 tester-minutes per device, so the same stress station screens about 1.76 times as many devices per day. The saving comes from good devices, which average 72 minutes on test in place of 180; weak devices are rejected at about the same time as under the fixed test (94 against 98 minutes). The price is one good device in nine rejected.
+
+The ranking does not depend on the assumed escape penalty. The rule has no escapes, so its cost stays at 0.58 for any penalty. The first agent costs 0.84 with the escape penalty set to zero, 1.46 at 10 and 7.1 at 100; the classifier costs 0.77, 1.39 and 7.0. The rule is cheapest in every case because it also spends the least time on good devices.
+
+\section{Discussion and Limitations}
+The agent did not beat the engineering rule. Its decisions were bounded by the weakest tool it trusted: a classifier trained on about 115 rows from 15 devices, with balanced class weights that inflate $P(\text{weak})$. A language model can combine evidence, but it cannot recover calibration that the evidence lacks. Calibrating the classifier in-fold, or presenting its output as a rank and not a probability, is the first thing to try next.
+
+The rule's zero escapes is partly luck, since one device missed the pass level by 0.1~m$\Omega$ (Fig.~\ref{fig:d33}). Sudden thermal failures (devices 20 and 33) give no warning in $\Delta R$, so any early pass carries escape risk; a screen would need a second precursor, for example gate leakage or thermal impedance.
+
+Other limits: 16 devices at five setpoints, so one device moves any rate by 6 points; the stress fails parts in hours, whereas production stresses run for about 1000 hours \cite{aecq101}; the cost weights are assumed; and agent v2 was designed after seeing test results.
+
+\section{Deployment and Reproducibility}
+The project ships as a GitHub repository with three parts. The code rebuilds the per-minute data file from the raw NASA runs and reproduces every number in Table~\ref{tab:res}. A Jupyter notebook loads the data, reproduces the cohort, the split and the baselines, and inspects the failure cases. A Gradio demo, deployed at \url{https://huggingface.co/spaces/AcornKM/MosfetAgent}, replays any cohort device under any policy: the user picks a device and moves a time slider, and the demo shows the drift measured so far, the decision at each checkpoint and, for the agent, the logged tool calls and reason. The demo reads the saved logs, so it needs no API key. Its valid scope is the 16 cohort devices and setpoints of 200 to 250~$^\circ$C.
+
+Leakage checks: the split is by device; no device contributes to its own rule levels, classifier weights or cutoffs; every feature and tool uses stress minutes at or before the checkpoint; and the test length and failure limit were fixed before fitting.
+
+\section{Conclusion}
+On 16 run-to-failure power MOSFETs, a two-level threshold rule on on-resistance drift reduced test time by 43\% with no escapes and one overkill. A classifier and an LLM agent with tools saved less and each passed one weak device. The agent mostly reproduced the classifier, and adding the rule as a tool did not change that. For this task and data size, the simple rule is the better engineering choice, and no drift-based policy can remove the escape risk from sudden thermal failures.
+
+\section*{Acknowledgment}
+An AI assistant (Claude, Anthropic) was used to write code, run the experiments, and draft the text and figures. The author reviewed the method and results and is responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{aecq101} AEC-Q101, ``Failure mechanism based stress test qualification for discrete semiconductors,'' Automotive Electronics Council.
+\bibitem{jesd22} JEDEC JESD22-A108, ``Temperature, bias, and operating life,'' JEDEC Solid State Technology Association.
+\bibitem{wald} A. Wald, ``Sequential tests of statistical hypotheses,'' \emph{Ann. Math. Statist.}, vol. 16, no. 2, pp. 117--186, 1945.
+\bibitem{dataset} J. R. Celaya, A. Saxena, S. Saha, and K. Goebel, ``MOSFET thermal overstress aging data set,'' NASA Prognostics Data Repository, NASA Ames Research Center, Moffett Field, CA.
+\bibitem{celaya2010} J. R. Celaya, A. Saxena, P. Wysocki, S. Saha, and K. Goebel, ``Towards prognostics of power MOSFETs: Accelerated aging and precursors of failure,'' in \emph{Proc. Annu. Conf. PHM Society}, Portland, OR, 2010.
+\bibitem{celaya2011} J. R. Celaya, A. Saxena, S. Saha, and K. F. Goebel, ``Prognostics of power MOSFETs under thermal stress accelerated aging using data-driven and model-based methodologies,'' in \emph{Proc. Annu. Conf. PHM Society}, 2011.
+\bibitem{celaya2012} J. R. Celaya, A. Saxena, C. S. Kulkarni, S. Saha, and K. Goebel, ``Prognostics approach for power MOSFET under thermal-stress aging,'' in \emph{Proc. Rel. Maintainability Symp. (RAMS)}, 2012.
+\bibitem{khan} A. Khan, ``ECE 8803-AI4: AI and machine learning for semiconductor process technology and digital twins,'' course notes, Georgia Institute of Technology, Fall 2026.
+\end{thebibliography}
+\end{document}
